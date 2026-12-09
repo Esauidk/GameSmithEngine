@@ -4,6 +4,8 @@
 #include "GameSmithEngine/Rendering/DirectX12/DirectX12ShaderCompiler.h"
 #include "GameSmithEngine/Rendering/DirectX12/Resources/DirectX12RingUploadHeap.h"
 #include "GameSmithEngine/Rendering/RendererAPI.h"
+#include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/DestroySensitive.h"
+#include "Util/DirectX12Macos.h"
 
 namespace GameSmith {
 	// DirectX12 implementation of the abstract RendererAPI. Creates and manages all
@@ -31,8 +33,9 @@ namespace GameSmith {
 		void SetConstantBuffer(Ref<ConstantBuffer> cbuffer, Stages stage, ShaderConstantType constantType) override;
 
 		Ref<Texture2D> CreateTexture2D(char* data, UINT size) override;
-		Ref<RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height) override;
-		Ref<RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor) override;
+		Ref<RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, std::string name = "") override;
+		Ref<RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor, std::string name = "") override;
+		void ResizeRenderTexture(Ref<RenderTexture> rt, unsigned int width, unsigned int height) override;
 
 		void SetRenderTexture(Ref<RenderTexture> rt, UINT index) override;
 		void SetTexture2D(Ref<Texture2D> tex, UINT slot, Stages stage) override;
@@ -49,11 +52,27 @@ namespace GameSmith {
 		void FlushDataTransfer() override;
 		void CompleteFrameSubmissions() override;
 	private:
+		void SetViewportAndRect(float posX, float posY, float width, float height);
+	private:
+		template <typename T>
+		struct CachedResource {
+			Ref<T> Resource;
+			bool alreadyCached = false;
+		};
+	private:
 		DirectX12Core& m_Core;
 		DirectX12ShaderCompiler m_ShaderCompiler;
 		DirectX12RingUploadHeap m_UploadHeap;
 
+		CachedResource<VertexBuffer> m_CurrentVertexBuffer;
+		CachedResource<IndexBuffer> m_CurrentIndexBuffer;
+		std::array<CachedResource<RenderTexture>, MAX_SIM_RENDER_TARGETS> m_CurrentRenderTextures;
+
+
+		std::vector<Ref<DestroySensitive>> m_CurrentFrameResources;
+
 		std::unordered_map<unsigned int, unsigned int> m_FrameIdToLifeIndex;
+		std::unordered_map<unsigned int, std::vector<Ref<DestroySensitive>>> m_ResourceLifetimes;
 	};
 };
 

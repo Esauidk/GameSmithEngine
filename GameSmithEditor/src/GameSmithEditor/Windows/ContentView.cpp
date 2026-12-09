@@ -61,7 +61,8 @@ namespace GameSmithEditor {
 						bool selected = (m_Selection == i);
 						if (ImGui::Selectable(m_NamesStd[i].c_str(), selected)) {
 							auto gm = GameSmith::GameObjectManager::GetInstance();
-							Inspector::SetInspectedGameObject(gm->FindGameObject(m_NamesStd[i]));
+							auto event = SelectedGameObjectEvent(gm->FindGameObject(m_NamesStd[i]));
+							EditorCoreLayer::GetInstance()->GetSelectedGameObjectDispatcher().Dispatch(event);
 							m_Selection = i;
 						}
 

@@ -1,14 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Filter Include="Built-Ins">
+      <UniqueIdentifier>{7C13258B-E87D-D901-31BC-8AA79D65B756}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Core">
       <UniqueIdentifier>{2EB4837C-1AEB-840D-C3D7-6A10AFED000F}</UniqueIdentifier>
     </Filter>
     <Filter Include="CustomWidgets">
       <UniqueIdentifier>{B76BC48E-232C-40C5-EC66-894258E684A1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Icons">
-      <UniqueIdentifier>{412D600D-AD41-88BE-76C3-2B1EE29684EF}</UniqueIdentifier>
+    <Filter Include="Events">
+      <UniqueIdentifier>{3A8963B1-262B-8E87-0FE6-A1DBFB2615D8}</UniqueIdentifier>
     </Filter>
     <Filter Include="SampleComponents">
       <UniqueIdentifier>{CD946AAA-B98D-89FC-E2BF-6E81CE176908}</UniqueIdentifier>
@@ -33,8 +36,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\GameSmithEditor\Core\CoreMacros.h">
-      <Filter>Core</Filter>
+    <ClInclude Include="src\GameSmithEditor\Built-Ins\IconManager.h">
+      <Filter>Built-Ins</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\Core\EditorCoreLayer.h">
       <Filter>Core</Filter>
@@ -51,14 +54,17 @@
     <ClInclude Include="src\GameSmithEditor\CustomWidgets\SelectableImage.h">
       <Filter>CustomWidgets</Filter>
     </ClInclude>
-    <ClInclude Include="src\GameSmithEditor\Icons\IconManager.h">
-      <Filter>Icons</Filter>
+    <ClInclude Include="src\GameSmithEditor\Events\GameObjectEvents.h">
+      <Filter>Events</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\SampleComponents\BurstOrbitScript.h">
       <Filter>SampleComponents</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\SampleComponents\OrbitScript.h">
       <Filter>SampleComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GameSmithEditor\Utils\EditorResources.h">
+      <Filter>Utils</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\Utils\ExposedVariableWidgetConverter.h">
       <Filter>Utils</Filter>
@@ -87,11 +93,17 @@
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\SampleHandle.h">
       <Filter>Windows\EditorView\Handle</Filter>
     </ClInclude>
+    <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\TransformHandle.h">
+      <Filter>Windows\EditorView\Handle</Filter>
+    </ClInclude>
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandle.h">
       <Filter>Windows\EditorView\Handle</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandleRenderer.h">
       <Filter>Windows\EditorView\Handle</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GameSmithEditor\Windows\EditorView\ViewState.h">
+      <Filter>Windows\EditorView</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEditor\Windows\EditorWindow.h">
       <Filter>Windows</Filter>
@@ -113,6 +125,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\GameSmithEditor\Built-Ins\IconManager.cpp">
+      <Filter>Built-Ins</Filter>
+    </ClCompile>
     <ClCompile Include="src\GameSmithEditor\Core\EditorApp.cpp">
       <Filter>Core</Filter>
     </ClCompile>
@@ -131,14 +146,14 @@
     <ClCompile Include="src\GameSmithEditor\CustomWidgets\SelectableImage.cpp">
       <Filter>CustomWidgets</Filter>
     </ClCompile>
-    <ClCompile Include="src\GameSmithEditor\Icons\IconManager.cpp">
-      <Filter>Icons</Filter>
-    </ClCompile>
     <ClCompile Include="src\GameSmithEditor\SampleComponents\BurstOrbitScript.cpp">
       <Filter>SampleComponents</Filter>
     </ClCompile>
     <ClCompile Include="src\GameSmithEditor\SampleComponents\OrbitScript.cpp">
       <Filter>SampleComponents</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GameSmithEditor\Utils\EditorResources.cpp">
+      <Filter>Utils</Filter>
     </ClCompile>
     <ClCompile Include="src\GameSmithEditor\Utils\ExposedVariableWidgetConverter.cpp">
       <Filter>Utils</Filter>
@@ -162,6 +177,9 @@
       <Filter>Windows\EditorView\Handle</Filter>
     </ClCompile>
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\SampleHandle.cpp">
+      <Filter>Windows\EditorView\Handle</Filter>
+    </ClCompile>
+    <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\TransformHandle.cpp">
       <Filter>Windows\EditorView\Handle</Filter>
     </ClCompile>
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandleRenderer.cpp">

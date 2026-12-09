@@ -21,18 +21,17 @@ namespace GameSmith {
 		auto& core = DirectX12Core::GetCore();
 		auto dirContext = core.GetDirectCommandContext();
 		auto copyContext = core.GetCopyCommandContext();
-		auto& stateTracker = m_Buffer->GetStateTracker();
-		auto originalState = stateTracker.GetState();
+		auto originalState = m_Buffer->GetResource()->GetState();
 
 		// Let the Direct queue know that this constant buffer is no longer usable
-		if (stateTracker.TransitionBarrier(D3D12_RESOURCE_STATE_COMMON, dirContext)) {
+		if (m_Buffer->GetResource()->TransitionBarrier(D3D12_RESOURCE_STATE_COMMON, dirContext)) {
 			dirContext->FinalizeResourceBarriers();
 			dirContext->FinalizeCommandList();
 			dirContext->SubmitCommandLists();
 		}
 
 		// Let the Copy queue know that this constant buffer is now a copy destination
-		if (stateTracker.TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, copyContext)) {
+		if (m_Buffer->GetResource()->TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, copyContext)) {
 			copyContext->FinalizeResourceBarriers();
 		}
 
@@ -40,11 +39,11 @@ namespace GameSmith {
 		// Tell the Direct queue to wait for copying to finish before executing more command lists
 		m_Buffer->SetUploadGPUBlock();
 		// Tell the Direct queue this constant buffer is back to its old state
-		stateTracker.UndoTransition(copyContext);
+		m_Buffer->GetResource()->UndoTransition(copyContext);
 		copyContext->FinalizeCommandList();
 		copyContext->SubmitCommandLists();
 
-		stateTracker.TransitionBarrier(originalState, dirContext);
+		m_Buffer->GetResource()->TransitionBarrier(originalState, dirContext);
 		dirContext->FinalizeResourceBarriers();
 
 	}
@@ -61,16 +60,11 @@ namespace GameSmith {
 
 	void DirectX12VRAMConstantBuffer::GenerateConstantBuffView()
 	{
-
-		D3D12_CONSTANT_BUFFER_VIEW_DESC desc;
-		desc.BufferLocation = m_GPUAdd;
-		desc.SizeInBytes = m_Buffer->GetSize();
-
-		DirectX12Core::GetCore().GetDevice()->CreateConstantBufferView(&desc, m_TempDescriptor);
+		m_Buffer->GetResource()->GenerateConstantBufferView(m_Buffer->GetSize(), m_TempDescriptor);
 
 		auto& core = DirectX12Core::GetCore();
 		auto dirContext = core.GetDirectCommandContext();
-		m_Buffer->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, dirContext);
+		m_Buffer->GetResource()->TransitionBarrier(D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, dirContext);
 		dirContext->FinalizeResourceBarriers();
 	}
 

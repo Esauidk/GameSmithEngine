@@ -8,14 +8,10 @@ namespace GameSmith {
 	{
 		auto& core = DirectX12Core::GetCore();
 		m_Buffer->SetUploadGPUBlock();
-		m_Buffer->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, core.GetDirectCommandContext());
+		m_Buffer->GetResource()->TransitionBarrier(D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, core.GetDirectCommandContext());
 		core.GetDirectCommandContext()->FinalizeResourceBarriers();
 
-		D3D12_VERTEX_BUFFER_VIEW view;
-		view.BufferLocation = m_Buffer->GetGPUReference();
-		view.SizeInBytes = m_Buffer->GetSize();
-		view.StrideInBytes = m_VertexByteSize;
-
+		DirectX12VertexBufferView view = m_Buffer->GetResource()->GenerateVertexBufferView(m_VertexByteSize, m_Buffer->GetSize());
 		return view;
 	}
 

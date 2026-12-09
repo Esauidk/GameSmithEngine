@@ -5,6 +5,8 @@ namespace {
 	class MockPSO : public GameSmith::GraphicsPipelineStateObject {
 	public:
 		MockPSO(int id) : m_Id(id) {}
+		void Use() override {}
+		void  Release() override {}
 		int m_Id;
 	};
 
@@ -29,8 +31,9 @@ namespace {
 		virtual void SetConstantBuffer(GameSmith::Ref<GameSmith::ConstantBuffer> cbuffer, GameSmith::Stages stage, GameSmith::ShaderConstantType constantType) override {}
 
 		virtual GameSmith::Ref<GameSmith::Texture2D> CreateTexture2D(char* data, UINT size) override { return nullptr; }
-		virtual GameSmith::Ref<GameSmith::RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height) override { return nullptr; }
-		virtual GameSmith::Ref<GameSmith::RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor) override { return nullptr; }
+		virtual GameSmith::Ref<GameSmith::RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, std::string name = "") override { return nullptr; }
+		virtual GameSmith::Ref<GameSmith::RenderTexture> CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor, std::string name = "") override { return nullptr; }
+		virtual void ResizeRenderTexture(GameSmith::Ref<GameSmith::RenderTexture> rt, unsigned int width, unsigned int height) override {}
 		virtual void SetRenderTexture(GameSmith::Ref<GameSmith::RenderTexture> rt, UINT index) override {}
 		virtual void SetTexture2D(GameSmith::Ref<GameSmith::Texture2D> tex, UINT slot, GameSmith::Stages stage) override {}
 

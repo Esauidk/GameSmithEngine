@@ -30,10 +30,16 @@ namespace GameSmith {
 		DirectX12QueueType m_QueueType;
 		DirectX12CommandQueue m_Queue;
 		DirectX12CommandListWrapper m_CurrentList;
-		bool m_WaitRequests[DirectX12QueueType::NUM_QUEUES] = { false };
 		std::vector<DirectX12BarrierWrapper> m_Barriers;
+
+		bool m_WaitRequests[DirectX12QueueType::NUM_QUEUES] = { false };
+
 		DirectX12StateManager m_StateManager;
+
+		std::vector<DirectX12BarrierWrapper> m_CompletedBarriers;
 		std::vector<DirectX12CommandListWrapper> m_CompletedLists;
+
+		std::unordered_map<unsigned int, std::vector<ComPtr<ID3D12Resource>>> m_ResourceDeps;
 		UINT m_LastSignal = 0;
 	};
 

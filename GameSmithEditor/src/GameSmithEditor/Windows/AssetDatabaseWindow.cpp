@@ -2,7 +2,7 @@
 #include "GameSmithEditor/Core/GameProject.h"
 #include "GameSmithEditor/CustomWidgets/ReferenceInputWidget.h"
 #include "GameSmithEditor/CustomWidgets/SelectableImage.h"
-#include "GameSmithEditor/Icons/IconManager.h"
+#include "GameSmithEditor/Built-Ins/IconManager.h"
 #include "GameSmithEditor/Utils/SystemCallUtils.h"
 #include "GameSmithEditor/Windows/PrivateWindows/AssetInspector.h"
 #include "imgui.h"

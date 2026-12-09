@@ -21,7 +21,7 @@ namespace GameSmith {
 		Ref<IndexBuffer> m_Index;
 	};
 
-	class Mesh {
+	class GE_API Mesh {
 	public:
 		Mesh(const std::vector<VertexData>& vertices, const std::vector<SubMesh>& subMeshes);
 		Mesh(const Mesh&) = delete;

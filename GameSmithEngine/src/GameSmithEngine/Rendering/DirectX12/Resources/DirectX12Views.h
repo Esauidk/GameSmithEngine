@@ -3,7 +3,10 @@
 #include <d3d12.h>
 
 namespace GameSmith {
-	
+
+	using DirectX12VertexBufferView = D3D12_VERTEX_BUFFER_VIEW;
+	using DirectX12IndexBufferView = D3D12_INDEX_BUFFER_VIEW;
+
 	struct DirectX12View {
 		D3D12_CPU_DESCRIPTOR_HANDLE m_View;
 	};

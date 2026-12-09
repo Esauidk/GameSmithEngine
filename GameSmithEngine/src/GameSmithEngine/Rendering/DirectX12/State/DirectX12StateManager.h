@@ -35,7 +35,6 @@ namespace GameSmith {
 	};
 
 	struct CBVStorage : ViewStorage<CBVSlotMask> {
-		D3D12_GPU_VIRTUAL_ADDRESS ResourceLocations[STAGE_NUM+1][MAX_CBV] = { NULL };
 		D3D12_CPU_DESCRIPTOR_HANDLE Descriptors[STAGE_NUM+1][MAX_CBV] = { NULL };
 	};
 

@@ -18,6 +18,21 @@ namespace GameSmith {
 			m_StateManager.NewCommandList();
 		}
 		
+		int latestCompletedSignal = -1;
+		for (auto it = m_ResourceDeps.begin(); it != m_ResourceDeps.end();) {
+			if (it->first < latestCompletedSignal || latestCompletedSignal == -1) {
+				if (m_Queue.IsFenceComplete(it->first)) {
+					latestCompletedSignal = it->first;
+					it = m_ResourceDeps.erase(it);
+				}
+				else {
+					++it;
+				}
+			}
+			else {
+				it = m_ResourceDeps.erase(it);
+			}
+		}
 	}
 
 	void DirectX12CommandContextBase::SubmitCommandLists()
@@ -32,11 +47,17 @@ namespace GameSmith {
 			}
 		}
 
+		for (auto& barrier : m_CompletedBarriers) {
+			m_ResourceDeps[m_LastSignal].push_back(barrier.GetUniqueResourceReference());
+		}
+
+		m_CompletedBarriers.clear();
 		m_CompletedLists.clear();
 	}
 
 	void DirectX12CommandContextBase::FinalizeCommandList()
 	{
+
 		if (!m_CurrentList.isOpen()) {
 			GE_CORE_ASSERT(false, "Command List is already closed! Open a new list");
 		}
@@ -59,6 +80,13 @@ namespace GameSmith {
 
 			m_CurrentList->ResourceBarrier((UINT)barriers.size(), barriers.data());
 		}
+
+		m_CompletedBarriers.reserve(m_CompletedBarriers.size() + m_Barriers.size());
+		m_CompletedBarriers.insert(
+			m_CompletedBarriers.end(),
+			std::make_move_iterator(m_Barriers.begin()),
+			std::make_move_iterator(m_Barriers.end())
+		);
 
 		m_Barriers.clear();
 	}

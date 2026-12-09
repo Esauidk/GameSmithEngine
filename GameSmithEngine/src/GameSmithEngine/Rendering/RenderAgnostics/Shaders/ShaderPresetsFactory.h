@@ -28,6 +28,5 @@ namespace GameSmith {
 		static ShaderPresetFactory* s_Instance;
 	private:
 		std::unordered_map<std::string, std::string> m_PresetShaders;
-		friend class ShaderPresetFactory;
 	};
 };

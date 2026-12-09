@@ -25,6 +25,7 @@ namespace GameSmith {
 		void OnImGuiRender() override;
 
 		const ImGuiTextureSpace* GenerateTextureSpace(Ref<Texture> tex);
+		void RefreshTextureSpace(Ref<Texture> tex, const ImGuiTextureSpace* space);
 		inline void SetDockspace(bool enabled) { m_DockEnabled = enabled; };
 
 		ImGuiContext* GetImGuiContext();

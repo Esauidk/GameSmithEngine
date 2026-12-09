@@ -238,7 +238,6 @@ namespace GameSmith {
 		}
 
 		GE_CORE_ASSERT(m_ResourceMaps->ResourceRegistry.contains(asset), "No UUID entry for asset");
-		GE_CORE_INFO("Loading file into memory!");
 
 		const std::string path = m_ResourceMaps->ResourceRegistry.find(asset)->second;
 		const fs::path filePath(path);
@@ -275,7 +274,6 @@ namespace GameSmith {
 			return (*m_ResourceMaps->ActivePathResources.find(asset)).second;
 		}
 
-		GE_CORE_INFO("Loading file into memory!");
 		UINT size;
 		char* data = m_Loader->LoadResource(asset, &size);
 

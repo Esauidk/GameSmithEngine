@@ -5,18 +5,21 @@
 
 namespace GameSmith {
 	
-	class DirectX12TextureResource {
+	class DirectX12TextureBuffer {
 	public:
-		DirectX12TextureResource(BYTE* data, TextureMetadata metadata, TextureType type, TextureMisc extra = TextureMisc::Normal);
-		DirectX12TextureResource(TextureMetadata metadata, TextureType type, TextureMisc extra = TextureMisc::Normal);
+		DirectX12TextureBuffer(BYTE* data, TextureMetadata metadata, TextureType type, TextureMisc extra = TextureMisc::Normal, std::string name = "");
+		DirectX12TextureBuffer(TextureMetadata metadata, TextureType type, TextureMisc extra = TextureMisc::Normal, std::string name = "");
 		void UpdateData(BYTE* data);
 
 		void SetUploadGPUBlock();
 		DirectX12BarrierTracker& GetStateTracker() { return m_GpuBuffer->GetResourceStateTracker(); }
 
+		DirectX12Resource* GetGPUResource() { return m_GpuBuffer.get(); }
+		DirectX12Resource* GetCPUResource() { return m_CpuBuffer.get(); }
+
 		ID3D12Resource* GetResource() { return m_GpuBuffer->GetResource(); }
 	private:
-		void InitializeBuffers(TextureMetadata metadata, TextureType type, TextureMisc extra);
+		void InitializeBuffers(TextureMetadata metadata, TextureType type, TextureMisc extra, std::string name);
 	private:
 		TextureMetadata m_Metadata;
 

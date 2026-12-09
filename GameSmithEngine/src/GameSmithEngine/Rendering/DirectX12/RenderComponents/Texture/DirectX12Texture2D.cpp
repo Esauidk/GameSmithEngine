@@ -16,7 +16,7 @@ namespace GameSmith {
 		m_Metadata.height = height;
 		m_Metadata.channels = channels;
 		m_Metadata.mips = 1;
-		m_Resource = Scope<DirectX12TextureResource>(new DirectX12TextureResource((BYTE*)image, m_Metadata, TextureType::Tex2D));
+		m_Resource = Scope<DirectX12TextureBuffer>(new DirectX12TextureBuffer((BYTE*)image, m_Metadata, TextureType::Tex2D));
 
 		m_TempDescriptor = DirectX12Core::GetCore().GetDescriptorLoader(CBVSRVUAV).AllocateSlot();
 

@@ -3,6 +3,7 @@
 #include "GameSmithEngine/Rendering/DirectX12/Util/third-party/d3dx12.h"
 #include "GameSmithEngine/Rendering/DirectX12/DirectX12Core.h"
 #include "GameSmithEngine/Rendering/DirectX12/Resources/DirectX12Resource.h"
+#include "GameSmithEngine/Utilities/MiscellaneousUtilities.h"
 
 #define MIN_BUFF_SIZE 256
 
@@ -36,7 +37,13 @@ namespace GameSmith {
 
 			GE_CORE_ASSERT(!res, "Failed to create GPU Buffer {0}", bufferName);
 
-			auto nameConvert = std::wstring(bufferName.begin(), bufferName.end());
+			std::wstring nameConvert;
+			if (!bufferName.empty()) {
+				nameConvert = ToWideString(bufferName);
+			}
+			else {
+				nameConvert = L"Dedicated Buffer";
+			}
 			gpuBuffer->SetName(nameConvert.c_str());
 
 			res = FAILED(pDevice->CreateCommittedResource(

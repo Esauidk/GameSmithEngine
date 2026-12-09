@@ -248,7 +248,7 @@ cmd /c xcopy "..\bin\Dist-windows-x86_64\GameSmithEngine\*" "$(SolutionDir)\bin\
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12DedicatedBuffer.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12Resource.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12RingUploadHeap.h" />
-    <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureResource.h" />
+    <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureBuffer.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12Views.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\Util\DirectX12BarrierTracker.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\Util\DirectX12BarrierWrapper.h" />
@@ -274,6 +274,7 @@ cmd /c xcopy "..\bin\Dist-windows-x86_64\GameSmithEngine\*" "$(SolutionDir)\bin\
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\Mesh\Mesh.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\Mesh\MeshGenerator.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\ConstantBuffer.h" />
+    <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\DestroySensitive.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\IndexBuffer.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\PipelineStateInitializer.h" />
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\PipelineStateObject.h" />
@@ -880,7 +881,7 @@ cmd /c xcopy "..\bin\Dist-windows-x86_64\GameSmithEngine\*" "$(SolutionDir)\bin\
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\RenderComponents\Texture\DirectX12Texture2D.cpp" />
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12Resource.cpp" />
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12RingUploadHeap.cpp" />
-    <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureResource.cpp" />
+    <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureBuffer.cpp" />
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\Util\DirectX12BarrierTracker.cpp" />
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\State\DirectX12HeapDescriptorState.cpp" />
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\State\DirectX12StateManager.cpp" />

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "DestroySensitive.h"
+
 namespace GameSmith
 {
 	enum class UpdateFrequency {
@@ -7,7 +9,7 @@ namespace GameSmith
 		OncePerFrame,
 		OncePerDrawCall
 	};
-	class ConstantBuffer {
+	class ConstantBuffer : public DestroySensitive {
 	public:
 		virtual ~ConstantBuffer() = default;
 		virtual void UpdateData(BYTE* data, UINT byteSize) = 0;

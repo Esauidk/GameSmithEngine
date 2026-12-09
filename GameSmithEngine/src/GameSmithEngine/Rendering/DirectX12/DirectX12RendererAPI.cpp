@@ -38,6 +38,19 @@ namespace GameSmith {
 
 		state.BindState();
 		list->DrawIndexedInstanced(indecies, instances, 0, 0, 0);
+
+		if (!m_CurrentVertexBuffer.alreadyCached)
+		{
+			m_CurrentVertexBuffer.alreadyCached = true;
+			m_CurrentVertexBuffer.Resource->Use();
+			m_CurrentFrameResources.push_back(m_CurrentVertexBuffer.Resource);
+		}
+
+		if (!m_CurrentIndexBuffer.alreadyCached)
+		{
+			m_CurrentIndexBuffer.alreadyCached = true;
+			m_CurrentFrameResources.push_back(m_CurrentIndexBuffer.Resource);
+		}
 	}
 
 	Ref<VertexBuffer> DirectX12RendererAPI::CreateVertexBuffer(BYTE* data, int vertexByteSize, int vertexCount)
@@ -51,6 +64,7 @@ namespace GameSmith {
 		auto dx12Buf = CastPtr<DirectX12VertexBuffer>(vbuffer);
 		D3D12_VERTEX_BUFFER_VIEW view = dx12Buf->GenerateView();
 		context->GetStateManager().SetVBV(view);
+		m_CurrentVertexBuffer = { vbuffer };
 	}
 
 	Ref<IndexBuffer> DirectX12RendererAPI::CreateIndexBuffer(unsigned int* data, unsigned int indexCount)
@@ -64,6 +78,7 @@ namespace GameSmith {
 		auto dx12Buf = CastPtr<DirectX12IndexBuffer>(ibuffer);
 		D3D12_INDEX_BUFFER_VIEW view = dx12Buf->GenerateView();
 		context->GetStateManager().SetIBV(view);
+		m_CurrentIndexBuffer = { ibuffer };
 	}
 
 	Ref<Shader> DirectX12RendererAPI::LoadShader(std::string path)
@@ -140,14 +155,32 @@ namespace GameSmith {
 		return Ref<Texture2D>(new DirectX12Texture2D(data, size));
 	}
 
-	Ref<RenderTexture> DirectX12RendererAPI::CreateRenderTexture(unsigned int width, unsigned int height)
+	Ref<RenderTexture> DirectX12RendererAPI::CreateRenderTexture(unsigned int width, unsigned int height, std::string name)
 	{
-		return Ref<RenderTexture>(new DirectX12RenderTexture(width, height));
+		return Ref<RenderTexture>(new DirectX12RenderTexture(width, height, name));
 	}
 
-	Ref<RenderTexture> DirectX12RendererAPI::CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor)
+	Ref<RenderTexture> DirectX12RendererAPI::CreateRenderTexture(unsigned int width, unsigned int height, float* clearColor, std::string name)
 	{
-		return Ref<RenderTexture>(new DirectX12RenderTexture(width, height, clearColor));
+		return Ref<RenderTexture>(new DirectX12RenderTexture(width, height, clearColor, name));
+	}
+
+	void DirectX12RendererAPI::ResizeRenderTexture(Ref<RenderTexture> rt, unsigned int width, unsigned int height) {
+		rt->UpdateSize(width, height);
+
+		if (m_CurrentRenderTextures[0].Resource == rt) {
+			SetViewportAndRect(0, 0, (float)width, (float)height);
+		}
+	}
+
+	void DirectX12RendererAPI::SetViewportAndRect(float posX, float posY, float width, float height)
+	{
+		auto rect = CD3DX12_RECT(posX, posY, width, height);
+		auto viewport = CD3DX12_VIEWPORT((FLOAT)posX, (FLOAT)posY, (FLOAT)width, (FLOAT)height);
+
+		auto& stateManager = m_Core.GetDirectCommandContext()->GetStateManager();
+		stateManager.SetRects(&rect, 1);
+		stateManager.SetViewports(&viewport, 1);
 	}
 
 	void DirectX12RendererAPI::SetRenderTexture(Ref<RenderTexture> rt, UINT index)
@@ -163,6 +196,9 @@ namespace GameSmith {
 		view.m_Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 
 		context->GetStateManager().SetRenderTargets(view, index);
+		m_CurrentRenderTextures[index] = { rt };
+
+		SetViewportAndRect(0, 0, (float)rt->GetWidth(), (float)rt->GetHeight());
 	}
 
 	void DirectX12RendererAPI::SetTexture2D(Ref<Texture2D> tex, UINT slot, Stages stage)
@@ -174,7 +210,6 @@ namespace GameSmith {
 		DirectX12ShaderResourceView view;
 		view.m_View = descriptor;
 
-		// TODO: Define way to set the index
 		context->GetStateManager().SetSRV(stage, view, slot);
 	}
 
@@ -263,6 +298,14 @@ namespace GameSmith {
 
 	void DirectX12RendererAPI::SubmitRecording()
 	{
+		for (auto& rt : m_CurrentRenderTextures) {
+			if (rt.Resource != nullptr && !rt.alreadyCached) {
+				rt.alreadyCached = true;
+				rt.Resource->Use();
+				m_CurrentFrameResources.push_back(rt.Resource);
+			}
+		}
+
 		auto copyContext = m_Core.GetCopyCommandContext();
 		auto directContext = m_Core.GetDirectCommandContext();
 
@@ -284,12 +327,33 @@ namespace GameSmith {
 	{
 		unsigned int frameId = m_Core.FrameCompletedRecording();
 		m_FrameIdToLifeIndex[frameId] = m_UploadHeap.IncrementLifeIndex();
+		m_ResourceLifetimes[frameId] = std::move(m_CurrentFrameResources);
+		m_CurrentFrameResources.clear();
+
+		m_CurrentIndexBuffer.alreadyCached = false;
+		m_CurrentVertexBuffer.alreadyCached = false;
+		for (auto& rt : m_CurrentRenderTextures) {
+			rt.alreadyCached = false;
+		}
+
 
 		// Go through our life groups and clean up groups that have completed frames
 		for (auto it = m_FrameIdToLifeIndex.begin(); it != m_FrameIdToLifeIndex.end(); ) {
 			if (it->first < frameId && m_Core.GetNextFrameID() > it->first) {
 				m_UploadHeap.Flush(it->second);
 				it = m_FrameIdToLifeIndex.erase(it);
+			}
+			else {
+				++it;
+			}
+		}
+
+		for (auto it = m_ResourceLifetimes.begin(); it != m_ResourceLifetimes.end(); ) {
+			if (it->first < frameId && m_Core.GetNextFrameID() > it->first) {
+				for (auto& resource : it->second) {
+					resource->Release();
+				}
+				it = m_ResourceLifetimes.erase(it);
 			}
 			else {
 				++it;

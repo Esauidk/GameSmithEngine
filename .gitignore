@@ -5,7 +5,6 @@
 
 #Files
 *.user
-*.obj
 *.tlog
 *.lastbuildstate
 *.log

@@ -1,6 +1,7 @@
 #pragma once
 #include "GameSmithEngine.h"
 #include "GameSmithEditor/Windows/EditorWindowEvents.h"
+#include "GameSmithEditor/Events/GameObjectEvents.h"
 
 #define EDITOR_WINDOW_TITLE "Game Smith Editor"
 
@@ -23,6 +24,8 @@ namespace GameSmithEditor {
 		void OnAttach(const GameSmith::ApplicationSpecs& specs) override;
 		void OnImGuiRender() override;
 		void OnUpdate(float dt) override;
+
+		GameSmith::EventDispatcher<SelectedGameObjectEvent>& GetSelectedGameObjectDispatcher() { return m_SelectedGameObjectDispatcher; }
 
 		template<typename W>
 		static void CreateEditorWindow() {
@@ -65,6 +68,8 @@ namespace GameSmithEditor {
 
 		GameSmith::Application& m_App;
 		GameSmith::Ref<GameSmith::RenderTexture> m_EditorScreen;
+
+		GameSmith::EventDispatcher<SelectedGameObjectEvent> m_SelectedGameObjectDispatcher;
 	};
 };
 

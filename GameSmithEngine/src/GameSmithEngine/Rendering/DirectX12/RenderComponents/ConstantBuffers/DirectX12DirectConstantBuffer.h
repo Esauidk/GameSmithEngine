@@ -13,6 +13,9 @@ namespace GameSmith {
 		inline UINT GetBufferSize() override { return m_Size; }
 		D3D12_GPU_VIRTUAL_ADDRESS& GetGPUReference();
 		D3D12_CPU_DESCRIPTOR_HANDLE GetDescriptor();
+
+		void Use() override {/* No special handling needed */};
+		void Release() override {/* No special handling needed */};
 	private:
 		DirectX12RingUploadHeap& m_UploadHeap;
 		RingUploadAllocation m_CurrentAllocation;

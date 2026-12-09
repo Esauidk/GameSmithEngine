@@ -1,23 +1,24 @@
 #include "gepch.h"
-#include "DirectX12TextureResource.h"
+#include "DirectX12TextureBuffer.h"
 #include "GameSmithEngine/Rendering/DirectX12/Util/third-party/d3dx12.h"
 #include "GameSmithEngine/Rendering/DirectX12/DirectX12Core.h"
 #include "GameSmithEngine/Core/Log.h"
+#include "GameSmithEngine/Utilities/MiscellaneousUtilities.h"
 
 namespace GameSmith {
-	DirectX12TextureResource::DirectX12TextureResource(BYTE* data, TextureMetadata metadata, TextureType type, TextureMisc extra) : m_Metadata(metadata)
+	DirectX12TextureBuffer::DirectX12TextureBuffer(BYTE* data, TextureMetadata metadata, TextureType type, TextureMisc extra, std::string name) : m_Metadata(metadata)
 	{
-		InitializeBuffers(metadata, type, extra);
+		InitializeBuffers(metadata, type, extra, name);
 		UpdateData(data);
 		SetUploadGPUBlock();
 	}
 
-	DirectX12TextureResource::DirectX12TextureResource(TextureMetadata metadata, TextureType type, TextureMisc extra) : m_Metadata(metadata)
+	DirectX12TextureBuffer::DirectX12TextureBuffer(TextureMetadata metadata, TextureType type, TextureMisc extra, std::string name) : m_Metadata(metadata)
 	{
-		InitializeBuffers(metadata, type, extra);
+		InitializeBuffers(metadata, type, extra, name);
 	}
 
-	void DirectX12TextureResource::UpdateData(BYTE* data)
+	void DirectX12TextureBuffer::UpdateData(BYTE* data)
 	{
 		auto& core = DirectX12Core::GetCore();
 		auto copyContext = core.GetCopyCommandContext();
@@ -39,7 +40,7 @@ namespace GameSmith {
 		m_Uploaded = true;
 	}
 
-	void DirectX12TextureResource::SetUploadGPUBlock()
+	void DirectX12TextureBuffer::SetUploadGPUBlock()
 	{
 		if (m_Uploaded) {
 			auto& core = DirectX12Core::GetCore();
@@ -49,7 +50,7 @@ namespace GameSmith {
 		}
 	}
 
-	void DirectX12TextureResource::InitializeBuffers(TextureMetadata metadata, TextureType type, TextureMisc extra)
+	void DirectX12TextureBuffer::InitializeBuffers(TextureMetadata metadata, TextureType type, TextureMisc extra, std::string name)
 	{
 		CD3DX12_HEAP_PROPERTIES defaultHeapProperties(D3D12_HEAP_TYPE_DEFAULT);
 		CD3DX12_HEAP_PROPERTIES uploadHeapProperties(D3D12_HEAP_TYPE_UPLOAD);
@@ -108,7 +109,13 @@ namespace GameSmith {
 
 		GE_CORE_ASSERT(!res, "Failed to create GPU Buffer {0}");
 
-		std::wstring nameConvert = L"Texture Resource";
+		std::wstring nameConvert;
+		if (!name.empty()) {
+			nameConvert = ToWideString(name);
+		}
+		else {
+			nameConvert = L"Texture Resource";
+		}
 		gpuBuffer->SetName(nameConvert.c_str());
 
 		UINT64 interSize = GetRequiredIntermediateSize(gpuBuffer.Get(), 0, 1) + D3D12_DEFAULT_RESOURCE_PLACEMENT_ALIGNMENT;

@@ -58,7 +58,6 @@ cbuffer Instance : register(b3)
 
 	void RenderingManager::BeginScene(Camera* cam, LightSource* mainLight)
 	{
-		//m_RenderAPI->ClearCachedAssets();
 		if (cam != nullptr) {
 			CameraShaderData camData;
 			camData.VP = cam->GetMatrix();
@@ -136,10 +135,6 @@ cbuffer Instance : register(b3)
 
 	Ref<Shader> RenderingManager::CompileOrRetrieveShader(const Stages stage, const char* shaderCode, unsigned int size, const ID& sourceAssetID)
 	{
-		if (m_CompiledShaderCache.contains(sourceAssetID)) {
-			// Load asset file and return shader
-		}
-
 		unsigned int compiledSize;
 		Ref<const char> compiledShader = m_RenderAPI->CompileShader(stage, shaderCode, size, "main", &m_ShaderIncludeCache, &compiledSize);
 

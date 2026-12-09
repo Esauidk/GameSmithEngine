@@ -2,12 +2,21 @@
 #include "GameSmithEngine.h"
 #include "EditorWindow.h"
 
+
 #define GAMEOBJECT_NAME_SIZE 500
 namespace GameSmithEditor {
 	class Inspector : public EditorWindow
 	{
 	public:
-		Inspector() : EditorWindow("Inspector") {}
+		Inspector() : EditorWindow("Inspector") {
+			EditorCoreLayer::GetInstance()->GetSelectedGameObjectDispatcher().AddListener(
+				[](SelectedGameObjectEvent& evn) {
+					SetInspectedGameObject(evn.GetGameObject());
+
+					return false;
+				}, false
+			);
+		}
 		void OnImGuiRender() override;
 		void OnUpdate(float dt) override;
 	private:
@@ -21,7 +30,7 @@ namespace GameSmithEditor {
 		std::string m_CurCompSelection;
 		char m_InputName[GAMEOBJECT_NAME_SIZE] = "";
 
-	public:
+	private:
 		static void SetInspectedGameObject(GameSmith::Connection <GameSmith::GameObject> object);
 	private:
 		static GameSmith::Connection<GameSmith::GameObject> s_SelectedObject;

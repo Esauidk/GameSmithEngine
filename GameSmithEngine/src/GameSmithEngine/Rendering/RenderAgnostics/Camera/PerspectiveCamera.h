@@ -15,8 +15,6 @@ namespace GameSmith {
 		void UpdateProjectionMatrix();
 	private:
 		float m_FOV;
-		float m_Width;
-		float m_Height;
 		float m_ZNear;
 		float m_ZFar;
 	};

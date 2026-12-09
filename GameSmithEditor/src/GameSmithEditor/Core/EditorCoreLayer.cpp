@@ -3,7 +3,7 @@
 #include "GameSmithEditor/Core/GameProject.h"
 #include "GameSmithEditor/Windows/AccessibleWindows.h"
 #include "imgui.h"
-#include "GameSmithEditor/Core/CoreMacros.h"
+#include "GameSmithEditor/Utils/EditorResources.h"
 
 namespace fs = std::filesystem;
 

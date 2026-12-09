@@ -1,5 +1,6 @@
 #pragma once
 #include "GameSmithEngine/Core/Core.h"
+#include <glm/glm.hpp>
 
 namespace GameSmith {
 	// ABSTRACT CLASS
@@ -12,7 +13,10 @@ namespace GameSmith {
 		inline static bool IsMouseButtonPressed(int button) { return m_Instance->IsMouseButtonPressedImpl(button); }
 		inline static float GetMouseX() { return m_Instance->GetMouseXImpl(); }
 		inline static float GetMouseY() { return m_Instance->GetMouseYImpl(); }
-		inline static std::pair<float,float> GetMousePos() { return m_Instance->GetMousePosImpl(); }
+		inline static glm::vec2 GetMousePos() { 
+			auto [x, y] = m_Instance->GetMousePosImpl();
+			return glm::vec2(x, y);
+		}
 	protected:
 		virtual bool IsKeyPressedImpl(int keycode) = 0;
 		virtual bool IsMouseButtonPressedImpl(int button) = 0;

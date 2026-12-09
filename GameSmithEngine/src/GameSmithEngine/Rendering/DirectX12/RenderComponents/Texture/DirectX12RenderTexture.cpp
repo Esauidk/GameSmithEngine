@@ -6,14 +6,14 @@
 
 
 namespace GameSmith {
-	DirectX12RenderTexture::DirectX12RenderTexture(unsigned int width, unsigned int height) : m_State(RTState::READ), m_PrevState(RTState::READ)
+	DirectX12RenderTexture::DirectX12RenderTexture(unsigned int width, unsigned int height, std::string name) : m_State(RTState::READ), m_PrevState(RTState::READ)
 	{
 		m_Metadata.channels = 3;
 		m_Metadata.height = height;
 		m_Metadata.width = width;
 		m_Metadata.mips = 1;
 
-		m_TextureResource = Scope<DirectX12TextureResource>(new DirectX12TextureResource(m_Metadata, TextureType::Tex2D, TextureMisc::RT));
+		m_TextureResource = Ref<DirectX12TextureBuffer>(new DirectX12TextureBuffer(m_Metadata, TextureType::Tex2D, TextureMisc::RT, name));
 		auto& core = DirectX12Core::GetCore();
 		m_SRVDescriptor = core.GetDescriptorLoader(CBVSRVUAV).AllocateSlot();
 		m_RTDescriptor = core.GetDescriptorLoader(RT).AllocateSlot();
@@ -21,7 +21,7 @@ namespace GameSmith {
 		GenerateViews();
 	}
 
-	DirectX12RenderTexture::DirectX12RenderTexture(unsigned int width, unsigned int height, float* clearColor)
+	DirectX12RenderTexture::DirectX12RenderTexture(unsigned int width, unsigned int height, float* clearColor, std::string name)
 	{
 		m_Metadata.channels = 3;
 		m_Metadata.height = height;
@@ -29,7 +29,7 @@ namespace GameSmith {
 		m_Metadata.mips = 1;
 		memcpy(m_Metadata.clearColor, clearColor, sizeof(float) * 4);
 
-		m_TextureResource = Scope<DirectX12TextureResource>(new DirectX12TextureResource(m_Metadata, TextureType::Tex2D, TextureMisc::RT));
+		m_TextureResource = Scope<DirectX12TextureBuffer>(new DirectX12TextureBuffer(m_Metadata, TextureType::Tex2D, TextureMisc::RT, name));
 		auto& core = DirectX12Core::GetCore();
 		m_SRVDescriptor = core.GetDescriptorLoader(CBVSRVUAV).AllocateSlot();
 		m_RTDescriptor = core.GetDescriptorLoader(RT).AllocateSlot();
@@ -44,16 +44,16 @@ namespace GameSmith {
 			auto context = DirectX12Core::GetCore().GetDirectCommandContext();
 			switch (newState) {
 			case RTState::WRITE:
-				m_TextureResource->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_RENDER_TARGET, context);
+				m_TextureResource->GetGPUResource()->TransitionBarrier(D3D12_RESOURCE_STATE_RENDER_TARGET, context);
 				break;
 			case RTState::READ:
-				m_TextureResource->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, context);
+				m_TextureResource->GetGPUResource()->TransitionBarrier(D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, context);
 				break;
 			case RTState::COPYSRC:
-				m_TextureResource->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_COPY_SOURCE, context);
+				m_TextureResource->GetGPUResource()->TransitionBarrier(D3D12_RESOURCE_STATE_COPY_SOURCE, context);
 				break;
 			case RTState::COPYDST:
-				m_TextureResource->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
+				m_TextureResource->GetGPUResource()->TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
 				break;
 			}
 			m_State = newState;
@@ -85,7 +85,8 @@ namespace GameSmith {
 	void DirectX12RenderTexture::UpdateSize(unsigned int width, unsigned height) {
 		m_Metadata.width = width;
 		m_Metadata.height = height;
-		m_TextureResource = Scope<DirectX12TextureResource>(new DirectX12TextureResource(m_Metadata, TextureType::Tex2D, TextureMisc::RT));
+		m_TextureResource = Ref<DirectX12TextureBuffer>(new DirectX12TextureBuffer(m_Metadata, TextureType::Tex2D, TextureMisc::RT));
+		ChangeState(m_State, true);
 		GenerateViews();
 	}
 
@@ -106,10 +107,10 @@ namespace GameSmith {
 		auto& list = context->GetCommandList();
 		ChangeState(RTState::COPYSRC);
 		auto d3Tex = CastPtr<DirectX12Texture2D>(tex);
-		d3Tex->m_Resource->GetStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
+		d3Tex->m_Resource->GetGPUResource()->TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
 		context->FinalizeResourceBarriers();
 		list->CopyResource(d3Tex->m_Resource->GetResource(), m_TextureResource->GetResource());
-		d3Tex->m_Resource->GetStateTracker().UndoTransition(context);
+		d3Tex->m_Resource->GetGPUResource()->UndoTransition(context);
 		ChangeState(m_PrevState);
 		context->FinalizeResourceBarriers();
 		context->SubmitCommandLists();
@@ -134,12 +135,17 @@ namespace GameSmith {
 		context->SubmitCommandLists();
 	}
 
+	void DirectX12RenderTexture::Release()
+	{
+		GE_CORE_ASSERT(!m_UsedResourceQueue.empty(), "No resources to release");
+
+		m_UsedResourceQueue.pop();
+	}
+
 	void DirectX12RenderTexture::GenerateViews()
 	{
-		auto& core = DirectX12Core::GetCore();
-		auto device = core.GetDevice();
-		device->CreateShaderResourceView(m_TextureResource->GetResource(), nullptr, m_SRVDescriptor);
-		device->CreateRenderTargetView(m_TextureResource->GetResource(), nullptr, m_RTDescriptor);
+		m_TextureResource->GetGPUResource()->CreateResourceView(ResourceViewType::SRV, m_SRVDescriptor);
+		m_TextureResource->GetGPUResource()->CreateResourceView(ResourceViewType::RTV, m_RTDescriptor);
 	}
 };
 

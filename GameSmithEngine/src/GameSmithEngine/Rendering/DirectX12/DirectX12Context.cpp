@@ -123,7 +123,7 @@ namespace GameSmith {
 			d3Frame->CopyToResource(m_BackBuffer, context);
 		}
 		
-		m_BackBuffer->GetResourceStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_PRESENT, context);
+		m_BackBuffer->TransitionBarrier(D3D12_RESOURCE_STATE_PRESENT, context);
 		context->FinalizeCommandList();
 
 		// This expects there are no more commands lists to be submitted
@@ -175,9 +175,9 @@ namespace GameSmith {
 
 		m_DBuffer->Resize(device, m_FrameWidth, m_FrameHeight);
 
-		if (useForRender) {
+		/*if (useForRender) {
 			ResizeRenderSpace(0, 0, width, height);
-		}
+		}*/
 		
 
 		InitializeBackBuffer();
@@ -227,7 +227,7 @@ namespace GameSmith {
 
 		m_BackBuffer = Ref<DirectX12Resource>(new DirectX12Resource(backBuffer, D3D12_RESOURCE_STATE_COMMON));
 		
-		m_BackBuffer->GetResourceStateTracker().TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
+		m_BackBuffer->TransitionBarrier(D3D12_RESOURCE_STATE_COPY_DEST, context);
 		context->FinalizeResourceBarriers();
 
 		m_DBuffer->Clear(&cmdList, 1);

@@ -93,7 +93,6 @@ namespace GameSmith {
 		}
 
 		for (unsigned int i = 0; i < matMetadata->ParamterCount; i++) {
-			GE_CORE_INFO("Loading parameter {0}", i);
 			std::string paramName = reader.GetString();
 			ContainerDataType* dataType = reader.ReadClass<ContainerDataType>();
 			unsigned int dataSize = GetParameterSize(*dataType);
@@ -107,7 +106,6 @@ namespace GameSmith {
 		}
 
 		for (unsigned int i = 0; i < matMetadata->TetureCount; i++) {
-			GE_CORE_INFO("Loading texture {0}", i);
 
 			std::string texName = reader.GetString();
 			auto texId = reader.ReadClass<idData>();

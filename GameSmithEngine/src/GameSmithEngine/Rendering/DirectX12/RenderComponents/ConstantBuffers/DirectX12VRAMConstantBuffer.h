@@ -15,6 +15,9 @@ namespace GameSmith {
 		virtual unsigned int GetBufferSize() override { return m_Buffer->GetSize(); };
 		D3D12_GPU_VIRTUAL_ADDRESS& GetGPUReference();
 		D3D12_CPU_DESCRIPTOR_HANDLE GetDescriptor();
+
+		void Use() override {};
+		void Release() override {};
 	private:
 		void GenerateConstantBuffView();
 	private:

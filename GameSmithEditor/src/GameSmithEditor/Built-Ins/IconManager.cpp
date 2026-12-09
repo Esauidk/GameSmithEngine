@@ -1,6 +1,5 @@
 #include "IconManager.h"
-#include "GameSmithEditor/Core/GameProject.h"
-#include "GameSmithEditor/Core/CoreMacros.h"
+#include "GameSmithEditor/Utils/EditorResources.h"
 
 #include <filesystem>
 
@@ -59,21 +58,13 @@ namespace GameSmithEditor {
 	void IconManager::FindIcon(std::string fileExtention)
 	{
 		auto assetManager = GameSmith::AssetManager::GetInstance();
-		const auto& resourceRegistry = assetManager->GetAssetDirectories();
-		
-		GE_APP_ASSERT(resourceRegistry.contains(EDITOR_BUILTIN_ASSETS_FOLDER), "No EditorResource database registered in the asset manager");
-		auto editorIconRoot = std::format("{0}\\{1}", resourceRegistry.at(EDITOR_BUILTIN_ASSETS_FOLDER), "Icons");
-		if (std::filesystem::exists(editorIconRoot)) {
-			for (const auto& dirEntry : recursive_directory_iterator(editorIconRoot)) {
-				auto fileName = dirEntry.path().filename().string();
-				if (fileName.starts_with(fileExtention)) {
-					const auto assetID = assetManager->GetAssetID(dirEntry.path().string());
-					auto icon = assetManager->GetResource<GameSmith::TextureAsset>(assetID);
-					auto imGUITex = GameSmith::Application::Get().GetImGuiInstance()->GenerateTextureSpace(icon->GetTexture());
-					m_IconMap.insert({ fileExtention, {imGUITex, icon } });
-					break;
-				}
-			}
+		auto iconPath = FindFileWithPrefix("Icons", fileExtention);
+		if (iconPath != "") {
+			const auto assetID = assetManager->GetAssetID(iconPath);
+			auto icon = assetManager->GetResource<GameSmith::TextureAsset>(assetID);
+			auto imGUITex = GameSmith::Application::Get().GetImGuiInstance()->GenerateTextureSpace(icon->GetTexture());
+			m_IconMap.insert({ fileExtention, {imGUITex, icon } });
+			return;
 		}
 	}
 };

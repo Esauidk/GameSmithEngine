@@ -113,6 +113,16 @@ namespace GameSmith {
 		return space.get();
 	}
 
+	void ImGuiLayer::RefreshTextureSpace(Ref<Texture> tex, const ImGuiTextureSpace* space)
+	{
+		D3D12_CPU_DESCRIPTOR_HANDLE slot = s_Heap->GetCPUReference(space->index);
+
+		auto device = DirectX12Core::GetCore().GetDevice();
+		auto d3Tex = CastPtr<DirectX12Texture>(tex);
+		auto texRef = d3Tex->GetSRVHandle();
+		device->CopyDescriptorsSimple(1, slot, texRef, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+	}
+
 	ImGuiContext* ImGuiLayer::GetImGuiContext()
 	{
 		return ImGui::GetCurrentContext();

@@ -17,7 +17,8 @@ namespace GameSmith {
 		m_Textures(textures),
 		m_ParameterByteTotal(0)
 	{
-		for (auto& entry : m_Paramters) {
+		for (auto& entry : paramters) {
+			m_Paramters[entry.first] = entry.second->MakeCopy();
 			m_ParameterByteTotal += entry.second->GetSize();
 		}
 

@@ -456,7 +456,7 @@
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12RingUploadHeap.h">
       <Filter>src\GameSmithEngine\Rendering\DirectX12\Resources</Filter>
     </ClInclude>
-    <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureResource.h">
+    <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureBuffer.h">
       <Filter>src\GameSmithEngine\Rendering\DirectX12\Resources</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12Views.h">
@@ -532,6 +532,9 @@
       <Filter>src\GameSmithEngine\Rendering\RenderAgnostics\Mesh</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\ConstantBuffer.h">
+      <Filter>src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents</Filter>
+    </ClInclude>
+    <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\DestroySensitive.h">
       <Filter>src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents</Filter>
     </ClInclude>
     <ClInclude Include="src\GameSmithEngine\Rendering\RenderAgnostics\RenderComponents\IndexBuffer.h">
@@ -2348,7 +2351,7 @@
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12RingUploadHeap.cpp">
       <Filter>src\GameSmithEngine\Rendering\DirectX12\Resources</Filter>
     </ClCompile>
-    <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureResource.cpp">
+    <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\DirectX12TextureBuffer.cpp">
       <Filter>src\GameSmithEngine\Rendering\DirectX12\Resources</Filter>
     </ClCompile>
     <ClCompile Include="src\GameSmithEngine\Rendering\DirectX12\Resources\Util\DirectX12BarrierTracker.cpp">

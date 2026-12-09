@@ -9,7 +9,10 @@ namespace GameSmith {
 
 		D3D12_VERTEX_BUFFER_VIEW GenerateView();
 
-		virtual void UpdateData(BYTE* data, unsigned int size) override;
+		void UpdateData(BYTE* data, unsigned int size) override;
+
+		void Use() override { /* No special handling needed */ }
+		void Release() override { /* No special handling needed */ }	
 
 	private:
 		Scope<DirectX12DedicatedBuffer<BYTE>> m_Buffer;

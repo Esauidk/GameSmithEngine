@@ -56,8 +56,6 @@ namespace GameSmith {
 			auto& cam = m_AdditionalCameras.front();
 			m_AdditionalCameras.pop();
 
-			auto renderMang = RenderingManager::GetInstance();
-
 			renderMang->GetRenderAPI()->SetRenderTexture(cam.targetTex, 0);
 
 			renderMang->BeginScene(cam.cam, nullptr);

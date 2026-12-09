@@ -54,6 +54,7 @@ namespace GameSmith {
 		void BeginScene(Camera* cam, LightSource* mainLight);
 		void EndScene();
 		void EndFrame();
+
 		inline void SetFrameTexture(Ref<RenderTexture> frameTexture) { m_FrameTexture = frameTexture; }
 		inline void SetForClear(Ref<RenderTexture> m_Tex) { m_ClearOnSwap.emplace(m_Tex); }
 
@@ -86,19 +87,11 @@ namespace GameSmith {
 		// The guideline workflow for how to handle a render submission
 		Scope<RenderWorkflow> m_RenderWorkflow;
 
-		// Shared data to use for all submissions
-		CameraShaderData m_CameraData;
-		LightShaderData m_LightData;
-		ObjectData m_ObjectData;
-
 		// The texture to render submissions to
 		Ref<RenderTexture> m_FrameTexture;
 
 		// A cache for shader includes
 		ShaderIncludeCache m_ShaderIncludeCache;
-
-		// Maps shader asset IDs to their compiled shader IDs
-		std::unordered_map<ID, ID, IDHasher> m_CompiledShaderCache;
 
 		// A list of textures to clear after a swap chain switch
 		std::queue<Ref<RenderTexture>> m_ClearOnSwap;
@@ -108,6 +101,12 @@ namespace GameSmith {
 
 		// List of dispatchers available
 		const std::vector<EventDispatcherBase*> m_Dispatchers = { &m_FrameEndDispatch};
+
+
+		// Shared data to use for all submissions
+		CameraShaderData m_CameraData;
+		LightShaderData m_LightData;
+		ObjectData m_ObjectData;
 
 		Ref<ConstantBuffer> m_CameraBuffer;
 		Ref<ConstantBuffer> m_LightBuffer;

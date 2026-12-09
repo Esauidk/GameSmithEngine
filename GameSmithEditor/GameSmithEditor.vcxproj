@@ -155,15 +155,16 @@ cmd /c robocopy "$(SolutionDir)\GameSmithEditor\ProjectPresets" "$(SolutionDir)\
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\GameSmithEditor\Core\CoreMacros.h" />
+    <ClInclude Include="src\GameSmithEditor\Built-Ins\IconManager.h" />
     <ClInclude Include="src\GameSmithEditor\Core\EditorCoreLayer.h" />
     <ClInclude Include="src\GameSmithEditor\Core\EditorMenu.h" />
     <ClInclude Include="src\GameSmithEditor\Core\GameProject.h" />
     <ClInclude Include="src\GameSmithEditor\CustomWidgets\ReferenceInputWidget.h" />
     <ClInclude Include="src\GameSmithEditor\CustomWidgets\SelectableImage.h" />
-    <ClInclude Include="src\GameSmithEditor\Icons\IconManager.h" />
+    <ClInclude Include="src\GameSmithEditor\Events\GameObjectEvents.h" />
     <ClInclude Include="src\GameSmithEditor\SampleComponents\BurstOrbitScript.h" />
     <ClInclude Include="src\GameSmithEditor\SampleComponents\OrbitScript.h" />
+    <ClInclude Include="src\GameSmithEditor\Utils\EditorResources.h" />
     <ClInclude Include="src\GameSmithEditor\Utils\ExposedVariableWidgetConverter.h" />
     <ClInclude Include="src\GameSmithEditor\Utils\SystemCallUtils.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\AccessibleWindows.h" />
@@ -173,8 +174,10 @@ cmd /c robocopy "$(SolutionDir)\GameSmithEditor\ProjectPresets" "$(SolutionDir)\
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\HandleRegistry.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\SampleHandle.h" />
+    <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\TransformHandle.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandle.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandleRenderer.h" />
+    <ClInclude Include="src\GameSmithEditor\Windows\EditorView\ViewState.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorWindow.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\EditorWindowEvents.h" />
     <ClInclude Include="src\GameSmithEditor\Windows\GameViewLayer.h" />
@@ -183,15 +186,16 @@ cmd /c robocopy "$(SolutionDir)\GameSmithEditor\ProjectPresets" "$(SolutionDir)\
     <ClInclude Include="src\GameSmithEditor\Windows\ProjectCreatorWindow.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\GameSmithEditor\Built-Ins\IconManager.cpp" />
     <ClCompile Include="src\GameSmithEditor\Core\EditorApp.cpp" />
     <ClCompile Include="src\GameSmithEditor\Core\EditorCoreLayer.cpp" />
     <ClCompile Include="src\GameSmithEditor\Core\EditorMenu.cpp" />
     <ClCompile Include="src\GameSmithEditor\Core\GameProject.cpp" />
     <ClCompile Include="src\GameSmithEditor\CustomWidgets\ReferenceInputWidget.cpp" />
     <ClCompile Include="src\GameSmithEditor\CustomWidgets\SelectableImage.cpp" />
-    <ClCompile Include="src\GameSmithEditor\Icons\IconManager.cpp" />
     <ClCompile Include="src\GameSmithEditor\SampleComponents\BurstOrbitScript.cpp" />
     <ClCompile Include="src\GameSmithEditor\SampleComponents\OrbitScript.cpp" />
+    <ClCompile Include="src\GameSmithEditor\Utils\EditorResources.cpp" />
     <ClCompile Include="src\GameSmithEditor\Utils\ExposedVariableWidgetConverter.cpp" />
     <ClCompile Include="src\GameSmithEditor\Utils\SystemCallUtils.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\AssetDatabaseWindow.cpp" />
@@ -200,6 +204,7 @@ cmd /c robocopy "$(SolutionDir)\GameSmithEditor\ProjectPresets" "$(SolutionDir)\
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\HandleRegistry.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\SampleHandle.cpp" />
+    <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\TransformHandle.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\EditorView\Handle\ViewHandleRenderer.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\GameViewLayer.cpp" />
     <ClCompile Include="src\GameSmithEditor\Windows\Inspector.cpp" />

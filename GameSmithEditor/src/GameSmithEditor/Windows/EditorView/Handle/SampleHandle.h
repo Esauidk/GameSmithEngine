@@ -8,7 +8,7 @@ namespace GameSmithEditor {
 		void SetObject(GameSmith::Connection<GameSmith::GameObject> obj) override {
 			GE_APP_INFO("SampleHandle: Object set.");
 		}
-		void DrawHandle(GameSmith::Ref<GameSmith::RenderTexture> texture) override {
+		void DrawHandle(const ViewState* state) override {
 			GE_APP_INFO("SampleHandle: Drawing handle.");
 		}
 		void OnImGuiRender() override {

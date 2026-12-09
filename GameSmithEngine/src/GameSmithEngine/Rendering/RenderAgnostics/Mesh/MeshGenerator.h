@@ -3,7 +3,7 @@
 #include "GameSmithEngine/Rendering/RenderAgnostics/Mesh/Mesh.h"
 
 namespace GameSmith {
-	Ref<Mesh> GE_API CreateCube(unsigned int size);
+	Ref<Mesh> GE_API CreateCube(unsigned int size = 1);
 	Ref<Mesh> GE_API CreateSphere();
 	Ref<Mesh> GE_API CreateCylinder();
 	Ref<Mesh> GE_API CreateCone();

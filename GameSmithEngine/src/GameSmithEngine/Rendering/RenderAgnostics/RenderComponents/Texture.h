@@ -1,5 +1,6 @@
 #pragma once
 #include "GameSmithEngine/Events/ApplicationEvents.h"
+#include "DestroySensitive.h"
 
 namespace GameSmith {
 	struct TextureMetadata {
@@ -21,7 +22,7 @@ namespace GameSmith {
 		Normal
 	};
 
-	class Texture
+	class Texture : public DestroySensitive
 	{
 	public:
 		virtual UINT GetWidth() const = 0;
@@ -36,6 +37,7 @@ namespace GameSmith {
 		virtual void ClearTexture() = 0;
 		virtual void CopyTexture(Ref<Texture2D> tex) = 0;
 		virtual void CopyTexture(Ref<RenderTexture> tex) = 0;
+		virtual void UpdateSize(unsigned int width, unsigned int height) = 0;
 		virtual bool WindowResized(WindowResizeEvent& e) = 0;
 		virtual const float* GetClearColor() const = 0;
 	};

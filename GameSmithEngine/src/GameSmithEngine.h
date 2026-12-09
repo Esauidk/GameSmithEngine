@@ -28,6 +28,7 @@
 #include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/ConstantBuffer.h"
 #include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/Texture.h"
 #include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/Shader.h"
+#include "GameSmithEngine/Rendering/RenderAgnostics/Shaders/ShaderPresetsFactory.h"
 #include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/Topology.h"
 #include "GameSmithEngine/Rendering/RenderAgnostics/RenderComponents/PipelineStateInitializer.h"
 

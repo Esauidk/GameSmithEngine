@@ -40,6 +40,9 @@ namespace GameSmith {
 		DirectX12GraphicsPipelineState(Ref<DirectX12PipelineState> pso, Ref<DirectX12RootSignature> root) : m_Pso(pso), m_Root(root) {}
 		const Ref<DirectX12PipelineState> m_Pso;
 		const Ref<DirectX12RootSignature> m_Root;
+
+		void Use() override {};
+		void Release() override {};
 	};
 };
 

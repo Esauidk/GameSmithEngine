@@ -202,7 +202,6 @@ namespace GameSmith {
 
 	void DirectX12StateManager::SetCBV(Stages stage, DirectX12ConstantBufferView view, UINT index)
 	{
-		PipelineState.Basic.CBVStorage.ResourceLocations[stage][index] = view.m_GPUAdd;
 		PipelineState.Basic.CBVStorage.Descriptors[stage][index] = view.m_View;
 
 		CBVStorage::SetSlotDirty(PipelineState.Basic.CBVStorage.Dirty[stage], index);

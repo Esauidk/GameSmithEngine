@@ -6,9 +6,48 @@
 
 namespace GameSmith {
 
-	Transform::Transform() : m_Position(0, 0, 0), m_Rotation(0, 0, 0), m_Scale(1, 1, 1), m_CoordinateFrame(nullptr)
+	Transform::Transform() : 
+		m_GlobalPosition(0, 0, 0),
+		m_LocalPosition(0, 0, 0),
+		m_GlobalRotation(0, 0, 0),
+		m_LocalRotation(0, 0, 0),
+		m_GlobalScale(1, 1, 1),
+		m_LocalScale(1, 1, 1),
+		m_CoordinateFrame(nullptr)
 	{
-		UpdateMatrix();
+		UpdateGlobalPosition();
+		UpdateGlobalRotation();
+		UpdateGlobalScale();
+	}
+
+	void Transform::SetPosition(glm::vec3 newPos)
+	{
+		m_LocalPosition = newPos;
+		UpdateGlobalPosition();
+
+		for (auto children : m_ChildrenFrames) {
+			children->UpdateGlobalPosition();
+		}
+	}
+
+	void Transform::SetRotation(glm::vec3 newRotation)
+	{
+		m_LocalRotation = newRotation;
+		UpdateGlobalRotation();
+
+		for (auto children : m_ChildrenFrames) {
+			children->UpdateGlobalRotation();
+		}
+	}
+
+	void Transform::SetScale(glm::vec3 newScale)
+	{
+		m_LocalScale = newScale;
+		UpdateGlobalScale();
+
+		for (auto children : m_ChildrenFrames) {
+			children->UpdateGlobalScale();
+		}
 	}
 
 	void Transform::SetCoordinateFrame(Transform* newFrame)
@@ -33,9 +72,9 @@ namespace GameSmith {
 		BinaryStreamWriter writer(RequiredSpace());
 
 		TransformSerializeData data;
-		data.Position = m_Position;
-		data.Rotation = m_Rotation;
-		data.Scale = m_Scale;
+		data.Position = m_GlobalPosition;
+		data.Rotation = m_GlobalRotation;
+		data.Scale = m_GlobalScale;
 
 		writer.WriteClass<TransformSerializeData>(&data);
 
@@ -49,9 +88,9 @@ namespace GameSmith {
 
 		BinaryStreamWriter writer(byteStream, reqSize);
 		TransformSerializeData data;
-		data.Position = m_Position;
-		data.Rotation = m_Rotation;
-		data.Scale = m_Scale;
+		data.Position = m_GlobalPosition;
+		data.Rotation = m_GlobalRotation;
+		data.Scale = m_GlobalScale;
 
 		writer.WriteClass<TransformSerializeData>(&data);
 	}
@@ -72,23 +111,52 @@ namespace GameSmith {
 
 	void Transform::UpdateMatrix()
 	{
-		glm::mat4 coordFrame = m_CoordinateFrame == nullptr ? glm::mat4(1) : m_CoordinateFrame->m_Frame;
-
-		m_Frame = glm::translate(glm::mat4(1.0f), m_Position) * glm::rotate(glm::mat4(1.0f), m_Rotation.z, glm::vec3(0, 0, 1)) *
-			glm::rotate(glm::mat4(1.0f), m_Rotation.x, glm::vec3(1, 0, 0)) *
-			glm::rotate(glm::mat4(1.0f), m_Rotation.y, glm::vec3(0, 1, 0)) * coordFrame;
-
-
-		m_ModelMatrix = coordFrame * glm::translate(glm::mat4(1.0f), m_Position) *
-			glm::rotate(glm::mat4(1.0f), m_Rotation.z, glm::vec3(0, 0, 1)) *
-			glm::rotate(glm::mat4(1.0f), m_Rotation.x, glm::vec3(1, 0, 0)) *
-			glm::rotate(glm::mat4(1.0f), m_Rotation.y, glm::vec3(0, 1, 0)) * 
-			glm::scale(glm::mat4(1.0f), m_Scale);
+		m_ModelMatrix = glm::translate(glm::mat4(1.0f), m_GlobalPosition) *
+			glm::rotate(glm::mat4(1.0f), m_GlobalRotation.z, glm::vec3(0, 0, 1)) *
+			glm::rotate(glm::mat4(1.0f), m_GlobalRotation.x, glm::vec3(1, 0, 0)) *
+			glm::rotate(glm::mat4(1.0f), m_GlobalRotation.y, glm::vec3(0, 1, 0)) * 
+			glm::scale(glm::mat4(1.0f), m_GlobalScale);
 
 		for (auto children : m_ChildrenFrames) {
 			children->UpdateMatrix();
 		}
 
+	}
+
+	void Transform::UpdateGlobalPosition()
+	{
+		if (m_CoordinateFrame != nullptr) {
+			m_GlobalPosition = m_CoordinateFrame->m_GlobalPosition + m_LocalPosition;
+		}
+		else {
+			m_GlobalPosition = m_LocalPosition;
+		}
+
+		UpdateMatrix();
+	}
+
+	void Transform::UpdateGlobalRotation()
+	{
+		if (m_CoordinateFrame != nullptr) {
+			m_GlobalRotation = m_CoordinateFrame->m_GlobalRotation + m_LocalRotation;
+		}
+		else {
+			m_GlobalRotation = m_LocalRotation;
+		}
+
+		UpdateMatrix();
+	}
+
+	void Transform::UpdateGlobalScale()
+	{
+		if (m_CoordinateFrame != nullptr) {
+			m_GlobalScale = m_CoordinateFrame->m_GlobalScale * m_LocalScale;
+		}
+		else {
+			m_GlobalScale = m_LocalScale;
+		}
+
+		UpdateMatrix();
 	}
 };
 
