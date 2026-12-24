@@ -25,5 +25,15 @@ namespace GameSmithEditor {
 
 		GameSmith::Transform m_zAxisTranslate;
 		GameSmith::Ref<GameSmith::Material> zMatInstance;
+
+		// Intersection data for mouse picking
+		bool m_CapturedInitialHitPoint = false;
+		bool m_isDragging = false;
+
+		glm::vec3 m_InitialHitPoint;
+		glm::vec3 m_PlaneNormal;
+		glm::vec3 m_InitialObjectPosition;
+		glm::vec3 m_AxisDirection;
+		glm::vec3 m_AxisPosition;
 	};
 };

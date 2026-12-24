@@ -325,6 +325,7 @@ cmd /c xcopy "..\bin\Dist-windows-x86_64\GameSmithEngine\*" "$(SolutionDir)\bin\
     <ClInclude Include="src\GameSmithEngine\Utilities\MiscellaneousUtilities.h" />
     <ClInclude Include="src\GameSmithEngine\Utilities\ParameterContainer.h" />
     <ClInclude Include="src\GameSmithEngine\Utilities\PassKey.h" />
+    <ClInclude Include="src\GameSmithEngine\Utilities\Ray.h" />
     <ClInclude Include="src\GameSmithEngine\Utilities\ThreadSafeQueue.h" />
     <ClInclude Include="src\GameSmithEngine\Utilities\ThreadSafeVector.h" />
     <ClInclude Include="src\GameSmithEngine\Utilities\UtilMacros.h" />

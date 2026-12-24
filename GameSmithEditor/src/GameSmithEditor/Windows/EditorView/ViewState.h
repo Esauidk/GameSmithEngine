@@ -3,7 +3,7 @@
 
 namespace GameSmithEditor {
 	struct ViewState {
-		const GameSmith::Camera* cam;
+		GameSmith::Camera* cam;
 		glm::vec2 mousePos;
 		GameSmith::Ref<GameSmith::RenderTexture> editorTexture;
 	};
